@@ -1,8 +1,11 @@
 
 import { holidayService } from '../services/holidayService.js';
 
-// Inicializa o serviço na primeira importação
-holidayService.sync();
+// Inicializa o serviço na primeira importação. Fora dos testes: lá cada arquivo que importa dateUtils (mesmo por
+// tabela) ia à BrasilAPI de verdade, e a resposta que chegava depois do fim do arquivo derrubava a suíte com
+// "Closing rpc while onUserConsoleLog was pending" (03/12/2026, dividend_payment_sources.spec.js). A lista local
+// cobre até 2027; quem testa a sincronização chama sync() direto.
+if (process.env.VITEST !== 'true') holidayService.sync();
 
 /**
  * (6.10) Utilitário ÚNICO de datas. Antes a base misturava
