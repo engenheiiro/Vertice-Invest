@@ -40,7 +40,9 @@ function Test-Publico([string]$Esperado) {
 function Invoke-Remoto([string]$roteiro) {
   if ($roteiro.Contains('"')) { throw 'Roteiro remoto com aspas duplas (o PowerShell 5.1 as tira).' }
   # A saída vai para a tela, não para o retorno: senão o código de saída viria misturado às linhas do ssh.
-  ssh -i $Chave $alvo $roteiro | Out-Host
+  # O stderr remoto vem junto no stdout: com $ErrorActionPreference = 'Stop', o PowerShell 5.1 trata qualquer linha
+  # de stderr de programa (um "npm notice") como erro e aborta o ssh no meio da troca.
+  ssh -i $Chave $alvo ("exec 2>&1`n" + $roteiro) | Out-Host
   return $LASTEXITCODE
 }
 

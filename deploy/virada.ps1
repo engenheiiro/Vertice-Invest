@@ -27,7 +27,8 @@ if ((@($Banco, $Site, $Desfazer) | Where-Object { $_ }).Count -ne 1) { throw 'Es
 
 function Invoke-Remoto([string]$roteiro) {
   if ($roteiro.Contains('"')) { throw 'Roteiro remoto com aspas duplas (o PowerShell 5.1 as tira).' }
-  ssh -i $Chave $alvo $roteiro | Out-Host
+  # stderr remoto junto no stdout: o PowerShell 5.1 com 'Stop' aborta o ssh na primeira linha de stderr (ver enviar.ps1).
+  ssh -i $Chave $alvo ("exec 2>&1`n" + $roteiro) | Out-Host
   return $LASTEXITCODE
 }
 
