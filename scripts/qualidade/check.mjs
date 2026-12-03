@@ -50,7 +50,7 @@ function etapasDoModo({ rapido, semE2e }) {
 function limparArtefatos() {
   fs.mkdirSync(path.join(PASTA_ARTEFATOS, 'logs'), { recursive: true });
   for (const nome of fs.readdirSync(PASTA_ARTEFATOS)) {
-    if (nome === 'ultimo-check.json' || nome === 'logs') continue;
+    if (nome === 'ultimo-check.json' || nome === 'ultimo-check-completo.json' || nome === 'logs') continue;
     fs.rmSync(path.join(PASTA_ARTEFATOS, nome), { recursive: true, force: true });
   }
 }
@@ -112,6 +112,11 @@ function main() {
   const ok = resultados.every((r) => r.ok) && !estourou;
   const registro = { modo, semE2e: args.semE2e, ok, head: headAtual(), quando: new Date().toISOString(), total, etapas: resultados };
   fs.writeFileSync(path.join(PASTA_ARTEFATOS, 'ultimo-check.json'), `${JSON.stringify(registro, null, 2)}\n`);
+  // O deploy da Oracle (deploy/enviar.ps1) exige o COMPLETO no commit publicado, mas o pre-push roda o rápido entre
+  // o check e a publicação e sobrescreveria o registro acima. O completo, verde ou vermelho, fica também aqui.
+  if (modo === 'completo' && !args.semE2e) {
+    fs.writeFileSync(path.join(PASTA_ARTEFATOS, 'ultimo-check-completo.json'), `${JSON.stringify(registro, null, 2)}\n`);
+  }
   console.log(ok ? '\n✔ Portão verde.' : '\n✘ Portão vermelho: consertar vem antes de qualquer coisa nova.');
   process.exit(ok ? 0 : 1);
 }

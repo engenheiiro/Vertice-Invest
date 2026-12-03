@@ -80,7 +80,8 @@ $sha = (git rev-parse HEAD).Trim()
 if ($sha -ne (git rev-parse origin/main).Trim()) { throw 'A main local difere da origin/main: o que vai ao ar tem de estar no GitHub. Faça o push (ou o pull) antes.' }
 
 # --- Portão: check COMPLETO verde neste commit, há menos de 24 h ---
-$marca = '.qualidade/ultimo-check.json'
+# Registro próprio do completo: o pre-push (check rápido) entre o check e esta publicação sobrescreve o ultimo-check.json.
+$marca = '.qualidade/ultimo-check-completo.json'
 if (-not (Test-Path $marca)) { throw 'Rode npm run check antes de publicar: não há registro de check.' }
 $ok = Get-Content $marca -Raw -Encoding UTF8 | ConvertFrom-Json
 if (-not $ok.ok) { throw 'O último npm run check ficou vermelho.' }
