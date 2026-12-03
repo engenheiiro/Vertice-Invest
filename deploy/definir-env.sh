@@ -20,8 +20,12 @@ for k in MONGO_URI JWT_SECRET JWT_REFRESH_SECRET ENCRYPTION_KEY MP_ACCESS_TOKEN 
 done
 if [ -n "$faltam" ]; then echo "Faltam variaveis:$faltam. Nada mudou."; exit 2; fi
 
+# O export do Render põe aspas em valores com caracteres especiais (MONGO_URI="..."). O systemd as tira sozinho, mas
+# o vertice-migracao.env é lido literalmente pelo migrar-banco.sh: lá a URI tem de ir sem elas.
+sem_aspas() { sed -E 's/^"(.*)"$/\1/; s/^'\''(.*)'\''$/\1/'; }
 if [ -n "$novo" ]; then
-  antigo="$(grep -m1 '^MONGO_URI=' "$tmp" | cut -d= -f2-)"
+  novo="$(printf '%s' "$novo" | sem_aspas)"
+  antigo="$(grep -m1 '^MONGO_URI=' "$tmp" | cut -d= -f2- | sem_aspas)"
   umask 077
   printf 'MONGO_URI_ANTIGO=%s\nMONGO_URI_NOVO=%s\n' "$antigo" "$novo" > /etc/vertice-migracao.env
   sed -i "s|^MONGO_URI=.*|MONGO_URI=$(printf '%s' "$novo" | sed 's/[&|\\]/\\&/g')|" "$tmp"
