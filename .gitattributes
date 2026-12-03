@@ -4,3 +4,11 @@
 # Snapshots do Vitest: o Vitest grava LF; com CRLF na cópia de trabalho ele
 # regrava o arquivo a cada execução e o git acusa modificação sem mudança.
 *.snap text eol=lf
+
+# Arquivos que vão para a VM Linux (deploy/): com CRLF o bash quebra ("$'\r': command not found")
+# e o systemd/Caddy leem lixo no fim da linha.
+deploy/*.sh text eol=lf
+deploy/*.mjs text eol=lf
+deploy/*.service text eol=lf
+deploy/*.timer text eol=lf
+deploy/*.caddy text eol=lf
