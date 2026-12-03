@@ -1,0 +1,12 @@
+[Unit]
+Description=Vértice: cópia diária do banco às 05:30 (Brasília)
+
+[Timer]
+# Depois do snapshot das 23:59, da retenção LGPD (02:30) e dos proventos (04:00); antes do pregão.
+# A máquina está em UTC: 08:30 UTC = 05:30 em Brasília.
+OnCalendar=*-*-* 08:30:00 UTC
+Persistent=true
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target

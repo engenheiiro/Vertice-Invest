@@ -1,0 +1,60 @@
+[Unit]
+Description=Vértice Invest (API + site)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=vertice
+Group=vertice
+WorkingDirectory=/opt/vertice/app/server
+# Segredos (copiados do Render pelo definir-env.ps1) e a versão no ar (gravada pelo enviar.ps1).
+EnvironmentFile=/etc/vertice.env
+EnvironmentFile=-/etc/vertice-versao.env
+# Modo do scheduler (DISABLE_SCHEDULER=true enquanto o Render ainda é o dono dos crons). Vem por último: manda nos outros.
+EnvironmentFile=-/etc/vertice-modo.env
+Environment=NODE_ENV=production
+Environment=PORT=5175
+# Antes de o processo nascer: no .env não adianta, o allocator já decidiu (ver CLAUDE.md, "Memória").
+Environment=MALLOC_ARENA_MAX=2
+# Par travado com o MemoryMax abaixo: o teto do V8 é old-space + ~192 MB (1024 + 192 = ~1,2 GB), que cabe nos 1,5 GB.
+# O card "Memória do servidor" usa MEMORY_LIMIT_MB como denominador e acusa se os dois se contradizem.
+Environment=MEMORY_LIMIT_MB=1536
+ExecStart=/usr/bin/node --max-old-space-size=1024 index.js
+Restart=always
+RestartSec=3
+# O gracefulShutdown tem teto próprio de 20 s; aqui sobra folga antes do SIGKILL.
+TimeoutStopSec=30
+# A máquina é dividida com o Rukko: um vazamento do Vértice reinicia o Vértice, não derruba a máquina.
+# Hoje o processo usa 330 a 400 MB. Em 1,3 GB o kernel aperta; em 1,5 GB o serviço reinicia.
+MemoryHigh=1300M
+MemoryMax=1536M
+# No máximo 1,5 núcleo dos 2: um job pesado do Vértice nunca tira o Rukko do ar.
+CPUQuota=150%
+# Só escreve nos dados dele: logs e relatórios ficam em /var/lib/vertice (links simbólicos criados pelo enviar.ps1).
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/lib/vertice
+UMask=0077
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectProc=invisible
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+ProtectClock=yes
+ProtectHostname=yes
+RestrictRealtime=yes
+RemoveIPC=yes
+
+[Install]
+WantedBy=multi-user.target

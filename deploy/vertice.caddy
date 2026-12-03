@@ -1,0 +1,47 @@
+# Bloco do Vértice no Caddy da máquina da Oracle (dividida com o Rukko).
+# Instalado em /etc/caddy/sites/vertice.caddy; o Caddyfile do Rukko importa /etc/caddy/sites/*.caddy.
+# As opções globais (faixas da Cloudflare, client_ip_headers) vêm do Caddyfile do Rukko e valem aqui também.
+# Na Cloudflare: verticeinvest.com.br e www com proxy ligado (nuvem laranja) e SSL em "Full (strict)".
+
+verticeinvest.com.br {
+	encode zstd gzip
+	# Registro de acesso sem query string, sem cabeçalhos e com o IP cortado (LGPD; mesma regra do accessLog do app).
+	log {
+		output file /var/log/caddy/vertice-acesso.log {
+			roll_size 50MiB
+			roll_keep 7
+			roll_keep_for 168h
+		}
+		format filter {
+			wrap json
+			fields {
+				request>uri regexp [?].* ?
+				request>headers delete
+				resp_headers delete
+				request>client_ip ip_mask {
+					ipv4 24
+					ipv6 48
+				}
+				request>remote_ip ip_mask {
+					ipv4 24
+					ipv6 48
+				}
+			}
+		}
+	}
+	# O corpo do suporte vai até 3 MB (anexos); 10 MB de teto deixa o 413 para o próprio app, com mensagem.
+	request_body {
+		max_size 10MB
+	}
+	reverse_proxy 127.0.0.1:5175 {
+		# O Express (trust proxy = 1) lê o último endereço deste cabeçalho: aqui vai só o do visitante, já conferido.
+		header_up X-Forwarded-For {client_ip}
+		# Enquanto o Vértice reinicia (versão nova subindo), o pedido espera até 30 s em vez de virar 502.
+		lb_try_duration 30s
+		lb_try_interval 250ms
+	}
+}
+
+www.verticeinvest.com.br {
+	redir https://verticeinvest.com.br{uri} permanent
+}
