@@ -72,6 +72,14 @@ Arquivos de ambiente na VM: `/etc/vertice.env` (segredos), `/etc/vertice-versao.
 11. Cloudflare: `@` e `www` → registro A `136.248.95.173`, proxy ligado (trocar o CNAME do Render).
 12. `.\deploy\virada.ps1 -Site` — Caddy com o Vértice; certificado emitido na hora; confere o endereço público.
 
+**Feita em 03/12/2026, 15:27–15:41 (Brasília), ~14 min fora do ar.** O que a virada ensinou:
+- A cópia sem `--drop` falhou: o app já tinha criado as coleções (vazias) com índices no banco novo. O
+  `migrar-banco.sh` agora restaura sempre com `--drop`.
+- Diferença pequena em `jobruns` na conferência de contagem não é perda: a coleção tem TTL de 30 dias e o Mongo
+  apaga vencidos a cada minuto, nos dois bancos, entre o dump e a contagem. Conferir de novo um minuto depois.
+- Cloudflare de zona nova: deixar **Always Use HTTPS** desligado (o Caddy já redireciona) para o certificado sair pelo
+  desafio HTTP através do proxy.
+
 **Conferência (primeiras 24 h):**
 - Login, carteira, pesquisa, admin; `/api/health`; painel de Saúde: memória com teto 1536 MB e sem alarme.
 - Um ciclo de cada cron no `JobRun`: `quotes-sync` e `macro-sync` (15 min), `wallet-candle-recovery` (hora cheia + 25),

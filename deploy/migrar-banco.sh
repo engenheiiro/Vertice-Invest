@@ -45,9 +45,10 @@ if [ "$tem_dados" = 1 ] && [ "$modo" != substituir ]; then echo 'O novo já tem 
 arq="/var/lib/vertice-backup/migracao-$(date -u +%Y%m%dT%H%M%SZ).archive.gz"
 echo "Dump do antigo em $arq..."
 mongodump --uri="$MONGO_URI_ANTIGO" --db="$db_antigo" --gzip --archive="$arq" --quiet
-drop=''; [ "$modo" = substituir ] && drop='--drop'
+# Sempre com --drop: "vazio" aqui é sem documentos, mas o app já subiu apontando para o novo e criou as coleções com
+# os índices dele; restaurar por cima disso falhou na virada de 03/12/2026 (sem mensagem, por causa do --quiet).
 echo 'Restaurando no novo (com índices)...'
-mongorestore --uri="$MONGO_URI_NOVO" --nsInclude="$db_antigo.*" --gzip --archive="$arq" $drop --quiet
+mongorestore --uri="$MONGO_URI_NOVO" --nsInclude="$db_antigo.*" --gzip --archive="$arq" --drop --quiet
 
 echo 'Conferindo contagem por coleção...'
 depois_antigo="$(contar "$MONGO_URI_ANTIGO")"; depois_novo="$(contar "$MONGO_URI_NOVO")"
