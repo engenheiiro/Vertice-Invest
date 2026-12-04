@@ -1,59 +1,60 @@
+import { House } from 'lucide-react';
 import { FitText } from '../ui';
 import { formatCurrency, formatPercent } from '../../utils/format';
-import type { CompositionSlice, PatrimonyTotals } from '../../utils/realAssetView';
-import { INVESTMENTS_BAR, KIND_STYLE } from './kindIcon';
+import type { PatrimonyTotals } from '../../utils/realAssetView';
 
 interface PatrimonyHeroProps {
     totals: PatrimonyTotals;
-    composition: CompositionSlice[];
+    assetCount: number;
     privacy: boolean;
 }
 
-const barColor = (key: CompositionSlice['key']) => (key === 'INVESTMENTS' ? INVESTMENTS_BAR : KIND_STYLE[key].bar);
+/** Frase sob o total: quanto do patrimônio está em bens, ou o convite quando não há nenhum. */
+const shareLine = (totals: PatrimonyTotals, assetCount: number, privacy: boolean) => {
+    if (assetCount === 0 || totals.total <= 0) return 'Só investimentos, por enquanto';
+    const pct = formatPercent((totals.realAssets / totals.total) * 100, { decimals: 0, privacy });
+    return `${pct} em ${assetCount === 1 ? '1 bem físico' : `${assetCount} bens físicos`}`;
+};
 
-/** Patrimônio Total: o número, de onde ele vem e a composição numa barra. */
-export const PatrimonyHero = ({ totals, composition, privacy }: PatrimonyHeroProps) => (
-    <section aria-labelledby="patrimony-total" className="bg-base border border-slate-800 rounded-2xl p-5 md:p-6">
-        <h2 id="patrimony-total" className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">
-            Patrimônio total
-        </h2>
-        <FitText className="font-extrabold tracking-tight text-white" max={36} min={22}>
+/**
+ * Card "herói" do Patrimônio Total, irmão do card de Patrimônio Líquido da
+ * Carteira/Terminal: mesmo desenho, em azul (a cor do Patrimônio no menu).
+ * Fundo escuro nos dois temas → cores fixas, que o tema claro não sobrescreve.
+ */
+const HERO_STYLE = {
+    background: 'linear-gradient(180deg, #1d4ed8, #1e3a8a)',
+    boxShadow: '0 14px 30px -18px rgba(30,58,138,.9)',
+} as const;
+
+export const PatrimonyHero = ({ totals, assetCount, privacy }: PatrimonyHeroProps) => (
+    <section aria-labelledby="patrimony-total" className="relative h-full overflow-hidden rounded-2xl p-5 md:p-6 text-[#fff] flex flex-col" style={HERO_STYLE}>
+        <div
+            className="absolute right-[-40px] top-[-40px] w-[170px] h-[170px] rounded-full pointer-events-none"
+            style={{ background: 'radial-gradient(circle, rgba(255,255,255,.16), transparent 70%)' }}
+        />
+        <div className="relative flex items-start justify-between">
+            <h2 id="patrimony-total" className="text-[10px] font-bold uppercase tracking-widest text-[rgba(255,255,255,0.72)]">
+                Patrimônio total
+            </h2>
+            <span className="w-[30px] h-[30px] rounded-[9px] bg-white/[0.14] flex items-center justify-center text-[#eaf1ff]" aria-hidden="true">
+                <House size={16} />
+            </span>
+        </div>
+
+        <FitText className="relative mt-2 font-extrabold tracking-tight" max={34} min={18}>
             {formatCurrency(totals.total, 'BRL', { privacy })}
         </FitText>
+        <p className="relative mt-1 mb-6 text-xs font-semibold text-[rgba(255,255,255,0.72)]">{shareLine(totals, assetCount, privacy)}</p>
 
-        <dl className="grid grid-cols-2 gap-3 mt-4 max-w-md">
-            <div>
-                <dt className="text-[11px] text-slate-500">Investimentos</dt>
-                <dd className="text-sm font-bold text-slate-200">{formatCurrency(totals.investments, 'BRL', { privacy })}</dd>
+        <dl className="relative grid grid-cols-2 gap-3 mt-auto pt-4 border-t border-white/[0.14]">
+            <div className="min-w-0">
+                <dt className="text-[9px] font-bold uppercase tracking-wider text-[rgba(255,255,255,0.6)] mb-0.5">Investimentos</dt>
+                <dd className="text-sm font-bold truncate">{formatCurrency(totals.investments, 'BRL', { privacy })}</dd>
             </div>
-            <div>
-                <dt className="text-[11px] text-slate-500">Bens</dt>
-                <dd className="text-sm font-bold text-slate-200">{formatCurrency(totals.realAssets, 'BRL', { privacy })}</dd>
+            <div className="min-w-0">
+                <dt className="text-[9px] font-bold uppercase tracking-wider text-[rgba(255,255,255,0.6)] mb-0.5">Bens</dt>
+                <dd className="text-sm font-bold truncate">{formatCurrency(totals.realAssets, 'BRL', { privacy })}</dd>
             </div>
         </dl>
-
-        {composition.length > 0 && (
-            <div className="mt-5">
-                <div className="flex h-2.5 w-full rounded-full overflow-hidden bg-slate-800" aria-hidden="true">
-                    {composition.map((slice) => (
-                        <div key={slice.key} className={barColor(slice.key)} style={{ width: `${slice.pct}%` }} />
-                    ))}
-                </div>
-                <ul className="flex flex-wrap gap-x-4 gap-y-1.5 mt-3" aria-label="Composição do patrimônio">
-                    {composition.map((slice) => (
-                        <li key={slice.key} className="flex items-center gap-1.5 text-[11px] text-slate-400">
-                            <span className={`w-2 h-2 rounded-full ${barColor(slice.key)}`} aria-hidden="true" />
-                            {slice.label}
-                            <span className="font-bold text-slate-300">{formatPercent(slice.pct, { decimals: 1, privacy })}</span>
-                        </li>
-                    ))}
-                </ul>
-            </div>
-        )}
-
-        <p className="text-[11px] text-slate-500 mt-4 leading-relaxed">
-            Valor dos bens é estimado e não entra na rentabilidade, no rebalanceamento nem no IR da carteira.
-            {totals.usesSnapshot && ' Outras carteiras entram pelo fechamento mais recente.'}
-        </p>
     </section>
 );

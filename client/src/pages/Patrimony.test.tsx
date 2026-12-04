@@ -80,9 +80,20 @@ describe('Patrimony', () => {
         expect(screen.queryByText('R$ 719.572,52')).not.toBeInTheDocument();
     });
 
-    it('sem bens: estado vazio com chamada para adicionar', () => {
-        mount({ assets: [], composition: [] });
+    it('sem bens: atalho por tipo abre o formulário já no tipo escolhido', async () => {
+        const { container } = mount({ assets: [], composition: [] });
         expect(screen.getByText('Nenhum bem cadastrado')).toBeInTheDocument();
+        expect(screen.getByText(/Por enquanto só os investimentos/)).toBeInTheDocument();
+        expect(await axe(container, AXE_CONFIG)).toHaveNoViolations();
+        fireEvent.click(screen.getByRole('button', { name: 'Adicionar Veículo' }));
+        const dialog = screen.getByRole('dialog', { name: 'Adicionar bem' });
+        expect(within(dialog).getByLabelText('Como atualizar o valor')).toHaveValue('DEPRECIATION');
+    });
+
+    it('com bens: a lista termina num atalho para adicionar outro', () => {
+        mount();
+        fireEvent.click(screen.getByRole('button', { name: 'Adicionar outro bem' }));
+        expect(screen.getByRole('dialog', { name: 'Adicionar bem' })).toBeInTheDocument();
     });
 
     it('carregando e erro', () => {

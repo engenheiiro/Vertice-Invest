@@ -19,6 +19,8 @@ interface RealAssetFormModalProps {
     isOpen: boolean;
     /** Bem em edição; ausente = cadastro novo. */
     asset?: RealAsset | null;
+    /** Tipo já escolhido num cadastro novo (atalho da lista vazia). */
+    initialKind?: RealAssetKind;
     isSaving: boolean;
     onClose: () => void;
     onSubmit: (payload: RealAssetPayload) => void;
@@ -34,18 +36,18 @@ const METHOD_LABEL: Record<RealAssetMethod, string> = {
 };
 
 /** Cadastro e edição de bem. A regra (validação, payload) mora em `realAssetView`. */
-export const RealAssetFormModal = ({ isOpen, asset, isSaving, onClose, onSubmit }: RealAssetFormModalProps) => {
+export const RealAssetFormModal = ({ isOpen, asset, initialKind, isSaving, onClose, onSubmit }: RealAssetFormModalProps) => {
     const isEdit = Boolean(asset);
-    const [form, setForm] = useState<RealAssetForm>(() => (asset ? assetToForm(asset) : emptyForm()));
+    const [form, setForm] = useState<RealAssetForm>(() => (asset ? assetToForm(asset) : emptyForm(initialKind)));
     const [errors, setErrors] = useState<RealAssetFormErrors>({});
     const id = useId();
     const today = brazilToday();
 
     useEffect(() => {
         if (!isOpen) return;
-        setForm(asset ? assetToForm(asset) : emptyForm());
+        setForm(asset ? assetToForm(asset) : emptyForm(initialKind));
         setErrors({});
-    }, [isOpen, asset]);
+    }, [isOpen, asset, initialKind]);
 
     const set = <K extends keyof RealAssetForm>(key: K, value: RealAssetForm[K]) => setForm((f) => ({ ...f, [key]: value }));
 

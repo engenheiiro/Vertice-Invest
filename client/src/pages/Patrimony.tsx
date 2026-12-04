@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { House, Plus } from 'lucide-react';
 import { Header } from '../components/dashboard/Header';
-import { Button, ConfirmModal, EmptyState, SkeletonCard } from '../components/ui';
+import { ConfirmModal, EmptyState, SkeletonCard } from '../components/ui';
 import { PatrimonyHero } from '../components/patrimony/PatrimonyHero';
+import { PatrimonyComposition } from '../components/patrimony/PatrimonyComposition';
+import { RealAssetEmpty } from '../components/patrimony/RealAssetEmpty';
 import { RealAssetCard } from '../components/patrimony/RealAssetCard';
 import { RealAssetFormModal } from '../components/patrimony/RealAssetFormModal';
 import { ValuationModal } from '../components/patrimony/ValuationModal';
@@ -10,7 +12,9 @@ import { useRealAssets } from '../hooks/useRealAssets';
 import { useWallet } from '../contexts/WalletContext';
 import { useToast } from '../contexts/ToastContext';
 import { useDemoGuard } from '../hooks/useDemoGuard';
-import type { RealAsset, RealAssetPayload } from '../services/realAssets';
+import type { RealAsset, RealAssetKind, RealAssetPayload } from '../services/realAssets';
+
+const PRIMARY_BUTTON = 'inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl px-4 py-2.5 text-sm transition-colors';
 
 /**
  * Patrimônio real: investimentos + bens físicos (casa, carro, terreno, outros).
@@ -24,10 +28,11 @@ export const Patrimony = () => {
 
     const [formOpen, setFormOpen] = useState(false);
     const [editing, setEditing] = useState<RealAsset | null>(null);
+    const [newKind, setNewKind] = useState<RealAssetKind | undefined>(undefined);
     const [revaluing, setRevaluing] = useState<RealAsset | null>(null);
     const [deleting, setDeleting] = useState<RealAsset | null>(null);
 
-    const openCreate = () => { setEditing(null); setFormOpen(true); };
+    const openCreate = (kind?: RealAssetKind) => { setEditing(null); setNewKind(kind); setFormOpen(true); };
     const openEdit = (asset: RealAsset) => { setEditing(asset); setFormOpen(true); };
     const closeForm = () => { setFormOpen(false); setEditing(null); };
 
@@ -65,37 +70,54 @@ export const Patrimony = () => {
                         </h1>
                         <p className="text-sm text-slate-500 mt-1">Seus investimentos e seus bens — casa, carro, terreno — num número só.</p>
                     </div>
-                    <Button onClick={openCreate} className="shrink-0">
+                    <button type="button" onClick={() => openCreate()} aria-label="Adicionar bem" title="Adicionar bem" className={`${PRIMARY_BUTTON} shrink-0`}>
                         <Plus size={16} aria-hidden="true" /> <span className="hidden sm:inline">Adicionar bem</span>
-                        <span className="sm:hidden">Bem</span>
-                    </Button>
+                    </button>
                 </div>
 
                 {isLoading ? (
-                    <div className="space-y-4"><SkeletonCard className="h-48" /><SkeletonCard className="h-32" /></div>
+                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                        <SkeletonCard className="h-56" /><SkeletonCard className="h-56 lg:col-span-2" />
+                    </div>
                 ) : isError ? (
-                    <EmptyState title="Não foi possível carregar seu patrimônio" description="Verifique a conexão e tente de novo."
-                        action={<Button variant="outline" onClick={() => refetch()}>Tentar de novo</Button>} />
+                    <div className="bg-base border border-slate-800 rounded-2xl">
+                        <EmptyState title="Não foi possível carregar seu patrimônio" description="Verifique a conexão e tente de novo."
+                            action={<button type="button" onClick={() => refetch()} className={PRIMARY_BUTTON}>Tentar de novo</button>} />
+                    </div>
                 ) : (
-                    <div className="space-y-6">
-                        <PatrimonyHero totals={totals} composition={composition} privacy={isPrivacyMode} />
-                        {assets.length === 0 ? (
-                            <EmptyState icon={<House size={28} />} title="Nenhum bem cadastrado"
-                                description="Adicione imóveis, veículos e outros bens para ver o seu patrimônio completo."
-                                action={<Button onClick={openCreate}><Plus size={16} aria-hidden="true" /> Adicionar bem</Button>} />
-                        ) : (
-                            <section aria-label="Seus bens" className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-                                {assets.map((asset) => (
-                                    <RealAssetCard key={asset.id} asset={asset} privacy={isPrivacyMode}
-                                        onEdit={openEdit} onRevalue={setRevaluing} onDelete={setDeleting} />
-                                ))}
-                            </section>
-                        )}
+                    <div className="space-y-8">
+                        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                            <PatrimonyHero totals={totals} assetCount={assets.length} privacy={isPrivacyMode} />
+                            <div className="lg:col-span-2">
+                                <PatrimonyComposition composition={composition} totals={totals} hasAssets={assets.length > 0} privacy={isPrivacyMode} />
+                            </div>
+                        </div>
+
+                        <section aria-labelledby="real-assets-title">
+                            <div className="flex items-baseline gap-2 mb-3">
+                                <h2 id="real-assets-title" className="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Seus bens</h2>
+                                {assets.length > 0 && <span className="text-[11px] font-bold text-slate-600">{assets.length}</span>}
+                            </div>
+                            {assets.length === 0 ? (
+                                <RealAssetEmpty onPick={openCreate} />
+                            ) : (
+                                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                                    {assets.map((asset) => (
+                                        <RealAssetCard key={asset.id} asset={asset} privacy={isPrivacyMode}
+                                            onEdit={openEdit} onRevalue={setRevaluing} onDelete={setDeleting} />
+                                    ))}
+                                    <button type="button" onClick={() => openCreate()}
+                                        className="min-h-[148px] rounded-2xl border border-dashed border-slate-700 text-slate-500 hover:text-slate-200 hover:border-slate-500 hover:bg-base/60 transition-colors flex flex-col items-center justify-center gap-2 text-sm font-semibold">
+                                        <Plus size={20} aria-hidden="true" /> Adicionar outro bem
+                                    </button>
+                                </div>
+                            )}
+                        </section>
                     </div>
                 )}
             </main>
 
-            <RealAssetFormModal isOpen={formOpen} asset={editing} isSaving={create.isPending || update.isPending}
+            <RealAssetFormModal isOpen={formOpen} asset={editing} initialKind={newKind} isSaving={create.isPending || update.isPending}
                 onClose={closeForm} onSubmit={save} />
             <ValuationModal asset={revaluing} isSaving={addValuation.isPending} onClose={() => setRevaluing(null)} onSubmit={saveValuation} />
             <ConfirmModal isOpen={Boolean(deleting)} onClose={() => setDeleting(null)} onConfirm={confirmDelete}
