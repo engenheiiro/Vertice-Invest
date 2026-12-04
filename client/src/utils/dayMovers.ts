@@ -257,8 +257,10 @@ export function buildDayMovers(assets: Asset[], kpis?: Partial<WalletKPIs> | nul
     }
 
     // Maior alta → maior queda. Empate pelo ticker, para a ordem não oscilar
-    // entre renderizações quando duas posições contribuem igual.
-    tally.rows.sort((a, b) => (b.value - a.value) || a.ticker.localeCompare(b.ticker));
+    // entre renderizações quando duas posições contribuem igual. Valor sem número
+    // vai para o fim: NaN no comparador deixa a ordem a cargo da versão do motor.
+    const sortKey = (v: number) => (Number.isFinite(v) ? v : Number.NEGATIVE_INFINITY);
+    tally.rows.sort((a, b) => (sortKey(b.value) - sortKey(a.value)) || a.ticker.localeCompare(b.ticker));
 
     return {
         rows: tally.rows,

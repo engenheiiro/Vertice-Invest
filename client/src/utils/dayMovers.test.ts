@@ -41,6 +41,20 @@ describe('buildDayMovers — a conta é do servidor', () => {
         expect(out.totalPercent).toBe(0.26);
     });
 
+    it('valor NaN numa linha não embaralha a ordem das outras (o sort dependia da versão do V8)', () => {
+        // Comparador que devolve NaN deixa a ordem a cargo do motor: no Node 26
+        // saía 214,80 antes de 1.234,50. A linha sem número vai para o fim.
+        const out = buildDayMovers([
+            asset({ ticker: 'VALE30', dayChangeValue: 0.001, dayChangeReason: 'STALE_QUOTE' }),
+            asset({ ticker: 'KNCR111', dayChangeValue: Number.NaN, dayChangeReason: 'PROVIDER_SESSION' }),
+            asset({ ticker: 'BTC2', dayChangeValue: 214.8, dayChangeReason: 'STALE_QUOTE' }),
+            asset({ ticker: 'TESOURO3', dayChangeValue: 0.001 }),
+            asset({ ticker: 'KNCR114', dayChangeValue: 1234.5 }),
+        ], kpis());
+
+        expect(out.rows.map((r) => r.ticker)).toEqual(['KNCR114', 'BTC2', 'VALE30', 'KNCR111']);
+    });
+
     it('ordena da maior alta para a maior queda', () => {
         const out = buildDayMovers([
             asset({ ticker: 'VALE3', dayChangeValue: -96.7 }),
