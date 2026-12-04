@@ -10,6 +10,9 @@ const KIND_HINT: Record<RealAssetKind, string> = {
     OUTRO: 'Joias, obras de arte, equipamentos',
 };
 
+const TILE = 'group flex items-center gap-3 text-left rounded-xl border border-slate-800 bg-card p-4 '
+    + 'hover:border-slate-600 hover:bg-elevated transition-colors';
+
 /** Lista vazia: um atalho por tipo de bem, que já abre o formulário no tipo escolhido. */
 export const RealAssetEmpty = ({ onPick }: { onPick: (kind: RealAssetKind) => void }) => (
     <div className="bg-base border border-slate-800 rounded-2xl p-6 md:p-8">
@@ -24,7 +27,7 @@ export const RealAssetEmpty = ({ onPick }: { onPick: (kind: RealAssetKind) => vo
                 const { Icon, tone } = KIND_STYLE[kind];
                 return (
                     <button key={kind} type="button" onClick={() => onPick(kind)} aria-label={`Adicionar ${KIND_LABEL[kind]}`}
-                        className="group flex items-center gap-3 text-left rounded-xl border border-slate-800 bg-card p-4 hover:border-slate-600 hover:bg-elevated transition-colors">
+                        className={TILE}>
                         <span className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${tone}`} aria-hidden="true">
                             <Icon size={20} />
                         </span>

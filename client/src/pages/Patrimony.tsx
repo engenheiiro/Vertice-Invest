@@ -14,7 +14,10 @@ import { useToast } from '../contexts/ToastContext';
 import { useDemoGuard } from '../hooks/useDemoGuard';
 import type { RealAsset, RealAssetKind, RealAssetPayload } from '../services/realAssets';
 
-const PRIMARY_BUTTON = 'inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl px-4 py-2.5 text-sm transition-colors';
+const PRIMARY_BUTTON = 'inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-bold '
+    + 'rounded-xl px-4 py-2.5 text-sm transition-colors';
+const ADD_TILE = 'min-h-[148px] rounded-2xl border border-dashed border-slate-700 text-slate-500 hover:text-slate-200 '
+    + 'hover:border-slate-500 hover:bg-base/60 transition-colors flex flex-col items-center justify-center gap-2 text-sm font-semibold';
 
 /**
  * Patrimônio real: investimentos + bens físicos (casa, carro, terreno, outros).
@@ -70,7 +73,8 @@ export const Patrimony = () => {
                         </h1>
                         <p className="text-sm text-slate-500 mt-1">Seus investimentos e seus bens — casa, carro, terreno — num número só.</p>
                     </div>
-                    <button type="button" onClick={() => openCreate()} aria-label="Adicionar bem" title="Adicionar bem" className={`${PRIMARY_BUTTON} shrink-0`}>
+                    <button type="button" onClick={() => openCreate()} aria-label="Adicionar bem" title="Adicionar bem"
+                        className={`${PRIMARY_BUTTON} shrink-0`}>
                         <Plus size={16} aria-hidden="true" /> <span className="hidden sm:inline">Adicionar bem</span>
                     </button>
                 </div>
@@ -106,8 +110,7 @@ export const Patrimony = () => {
                                         <RealAssetCard key={asset.id} asset={asset} privacy={isPrivacyMode}
                                             onEdit={openEdit} onRevalue={setRevaluing} onDelete={setDeleting} />
                                     ))}
-                                    <button type="button" onClick={() => openCreate()}
-                                        className="min-h-[148px] rounded-2xl border border-dashed border-slate-700 text-slate-500 hover:text-slate-200 hover:border-slate-500 hover:bg-base/60 transition-colors flex flex-col items-center justify-center gap-2 text-sm font-semibold">
+                                    <button type="button" onClick={() => openCreate()} className={ADD_TILE}>
                                         <Plus size={20} aria-hidden="true" /> Adicionar outro bem
                                     </button>
                                 </div>
