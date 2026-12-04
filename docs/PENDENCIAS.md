@@ -5,20 +5,15 @@ mesmo commit que o resolve.
 
 ## Abertas
 
-- **(dono, 2026-12-04) Portão local vermelho no Node 26: caracterização do DayMoversModal.**
-  Esta máquina roda Node 26.12; o CI e o `engines` usam Node 22. O cenário 284 de
-  `DayMoversModal.characterization.test.tsx` (hash do HTML) muda de valor no Node 26
-  com ou sem qualquer mudança de código (conferido com a árvore limpa) e não depende
-  do relógio (fixar a data não muda o hash). Causa provável: ICU/Intl diferente entre
-  as versões. Consequência: o pre-push (`check:rapido`) reprova aqui. Saída: instalar
-  Node 22 (nvm-windows) nesta máquina, ou tirar o formato do Intl do hash do teste.
-  Até lá, o resto da suíte do client passa (2302/2303).
 - **(dono, 2026-12-04) Patrimônio real — Fase 1 sem carga do histórico de índices.**
   O job `economic-index-monthly` grava só os 12 últimos meses de IPCA/IGP-M. Bem com
   compra anterior a isso, no método por índice, fica "defasado" até rodar
-  `npm run backfill:monthly-indexes -- --since=2000 --apply` (escreve em produção:
-  só com aprovação do dono; o dry-run de 04/12 trouxe IPCA até out/2026 e IGP-M até
-  nov/2026). Fases 2 (FIPE, aluguel, histórico) e 3 (dívidas) em
+  `npm run backfill:monthly-indexes -- --since=2000 --apply` NA VM (com `/etc/vertice.env`):
+  desde a virada de 03/12 o `.env` local aponta para o cluster ANTIGO do Atlas (último
+  JobRun lá: 03/12 15:30), então rodar daqui grava no banco errado. O dry-run de 04/12
+  trouxe IPCA até out/2026 e IGP-M até nov/2026. O `CLAUDE.md` ainda diz que o `.env`
+  local aponta para produção: corrigir junto da limpeza de 7 dias da virada.
+  Fases 2 (FIPE, aluguel, histórico) e 3 (dívidas) em
   `planejamento/PLANO-PATRIMONIO-REAL-2026-12-04.md`.
 
 - **(dono, 2026-11-23) Maior complexidade agora é 29 (era 73 em 22/11).** Já quebrados: perfil
