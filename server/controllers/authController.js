@@ -20,6 +20,7 @@ import Notification from '../models/Notification.js';
 import GoalJourney from '../models/GoalJourney.js';
 import ImportBatch from '../models/ImportBatch.js';
 import SupportTicket from '../models/SupportTicket.js';
+import RealAsset from '../models/RealAsset.js';
 import { paymentService } from '../services/paymentService.js';
 import { sendResetPasswordEmail } from '../services/emailService.js';
 import logger from '../config/logger.js';
@@ -707,7 +708,7 @@ export const exportData = async (req, res, next) => {
             importBatches,
             payments,
             notifications,
-            supportTickets,
+            supportTickets, realAssets,
         ] = await Promise.all([
             Wallet.find({ user: userId }).lean(),
             UserAsset.find({ user: userId }).lean(),
@@ -715,16 +716,15 @@ export const exportData = async (req, res, next) => {
             WalletSnapshot.find({ user: userId }).lean(),
             InvestmentGoal.find({ user: userId }).lean(),
             GoalContribution.find({ user: userId }).lean(),
-            // QuizAttempt e UserProgress referenciam o usuário por `userId` (não `user`)
-            QuizAttempt.find({ userId: userId }).lean(),
+            QuizAttempt.find({ userId: userId }).lean(), // Quiz/Progress referenciam por `userId`
             UserProgress.find({ userId: userId }).lean(),
             UsageLog.find({ user: userId }).lean(),
             GoalJourney.find({ user: userId }).lean(),
             ImportBatch.find({ user: userId }).lean(),
-            // Histórico de pagamentos (Transaction = cobrança do plano).
-            Transaction.find({ user: userId }).lean(),
+            Transaction.find({ user: userId }).lean(), // histórico de pagamentos (cobrança do plano)
             Notification.find({ user: userId }).lean(),
             SupportTicket.find({ user: userId }).lean(),
+            RealAsset.find({ user: userId }).lean(),
         ]);
 
         logAudit(req, 'DATA_EXPORT', 'Exportação de dados pessoais solicitada', userId, maskEmail(user.email));
@@ -746,7 +746,7 @@ export const exportData = async (req, res, next) => {
             goalJourneys,
             importBatches,
             payments,
-            notifications,
+            notifications, realAssets,
             // Mesmo corte da tela: nota interna, contexto técnico e etiquetas de
             // triagem ficam no servidor (regra 12).
             // messageCount refeito sobre a thread visível: o desnormalizado do modelo
@@ -819,8 +819,8 @@ export const deleteAccount = async (req, res, next) => {
             await GoalContribution.deleteMany({ user: userId }, { session });
             await GoalJourney.deleteMany({ user: userId }, { session });
             await ImportBatch.deleteMany({ user: userId }, { session });
-            // Fase 2 — múltiplas carteiras: remove os documentos Wallet do titular.
-            await Wallet.deleteMany({ user: userId }, { session });
+            await RealAsset.deleteMany({ user: userId }, { session });
+            await Wallet.deleteMany({ user: userId }, { session }); // Fase 2: as carteiras do titular
             await UsageLog.deleteMany({ user: userId }, { session });
             await Transaction.deleteMany({ user: userId }, { session });
             await RefreshToken.deleteMany({ user: userId }, { session });

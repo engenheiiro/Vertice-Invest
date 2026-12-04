@@ -192,6 +192,15 @@ export const JOB_CATALOG = {
         severity: 'WARN',
         heavy: true,
     },
+    'economic-index-monthly': {
+        label: 'IPCA e IGP-M mensais do BCB (diária, 08:20)',
+        since: '2026-12-04',
+        // Diária e idempotente: o mês novo entra no dia em que o BCB publica.
+        // Parada só atrasa a correção dos bens físicos (a tela marca defasado).
+        maxSilenceHours: 50,
+        severity: 'WARN',
+        maxRuntimeMinutes: 5,
+    },
     'data-health': {
         label: 'Sentinela de saúde dos dados (horária)',
         maxSilenceHours: 3,

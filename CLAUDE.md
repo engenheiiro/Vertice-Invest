@@ -105,6 +105,9 @@ Fora do portão, anotados à mão em `docs/medicoes.md`: Lighthouse (só conta c
 | Carteira, KPIs, snapshots | `client/src/pages/Wallet.tsx` |
 | Importar carteira (parsers B3/Investidor10) | `client/src/components/wallet/import/parsers/` |
 | Importar carteira (gravação em lote) | `server/services/portfolioImportService.js` |
+| Patrimônio real — valorização pura (manual/índice/depreciação) | `server/utils/realAssetValuation.js` |
+| Patrimônio real — serviço, rotas e IPCA/IGP-M mensais | `server/services/realAssetService.js`, `routes/realAssetRoutes.js`, `services/economicIndexMonthlyService.js` |
+| Patrimônio real — tela (`/patrimonio`) | `client/src/pages/Patrimony.tsx`, `hooks/useRealAssets.ts`, `utils/realAssetView.ts` |
 | Dashboard, sinais, equity | `client/src/pages/Dashboard.tsx` |
 | Planos e feature gating | `server/config/subscription.js` |
 | Funil comercial (regras puras) | `server/utils/funnelMath.js` |
@@ -209,6 +212,7 @@ Fluxo: `scoringEngine` → `portfolioEngine` draft → penalidade concentração
 - **`UsageLog`**: auditoria de uso por feature e plano.
 - **`SupportTicket`**: atendimento — `code` (`VT-0042`), `category`, `status`, `priority`/`priorityRank`, `messages[]` (com `isInternal`), `context` (técnico), `planAtOpen`. Anexo NÃO mora aqui.
 - **`SupportAttachment`**: imagem do ticket em coleção própria (listagem do Admin não arrasta base64; thread longa não estoura o teto de 16MB do documento).
+- **`RealAsset`**: bem físico (imóvel, veículo, terreno, outro) do **usuário**, não da carteira. Coleção própria de propósito: não é cotado, não entra em TWRR/Sharpe/beta/alocação/rebalanceamento/metas/snapshot/IR — só soma ao Patrimônio Total. Valor sempre estimado por `valueRealAssetAt` (base = última reavaliação manual ou compra; método MANUAL, INDEX por IPCA/IGP-M mensais em `EconomicIndex`, ou DEPRECIATION composta). Mês sem índice interrompe a correção e marca `stale` (regra 13). Quem pode importar o modelo está travado em `tests/real_asset_isolation.spec.js`; entra na exportação e na exclusão de conta (LGPD).
 
 ---
 
@@ -308,4 +312,5 @@ Hierarquia: GUEST (0) < ESSENTIAL (1) < PRO (2) < ELITE (3) < BLACK (4). Definid
 - **Webhooks:** `POST /webhooks/mercadopago`
 - **Suporte:** `GET /support/meta`, `/support/tickets`, `/support/tickets/:id`, `/support/attachments/:id` · `POST /support/tickets`, `/support/tickets/:id/reply` (409 `needsNewTicket` quando a thread já encerrou)
 - **Suporte (admin):** `GET /support/admin/summary`, `/support/admin/tickets`, `/support/admin/tickets/:id`, `/support/admin/export.csv` · `POST /support/admin/tickets/:id/reply` · `PUT /support/admin/tickets/:id` · `DELETE /support/admin/tickets/:id` (exclusão definitiva, com registro em AuditLog)
+- **Patrimônio real:** `GET /real-assets` (bens + Patrimônio Total) · `POST /real-assets`, `/real-assets/:id/valuations` · `PUT /real-assets/:id` · `DELETE /real-assets/:id`
 - **Academy:** `GET /academy/courses`, `/academy/lessons/:id`, `/academy/progress/:courseId` · `POST /academy/progress`, `/academy/quiz/submit`

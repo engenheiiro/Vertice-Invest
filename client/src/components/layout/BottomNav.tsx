@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   LayoutGrid, Wallet, Bot, Radar, MoreHorizontal,
   BarChart3, Calculator, GraduationCap, Crown, User as UserIcon, Settings, LogOut, X, Target, GitCompare,
-  Anchor,
+  Anchor, House,
 } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { useDemo } from '../../contexts/DemoContext';
@@ -43,6 +43,7 @@ export const BottomNav: React.FC = () => {
     // no "Mais" porque a barra principal só comporta quatro destinos.
     { to: '/buy-and-hold', label: 'Buy-and-Hold', icon: Anchor },
     { to: '/goals', label: 'Metas', icon: Target },
+    { to: '/patrimonio', label: 'Patrimônio', icon: House },
     { to: '/comparador', label: 'Comparar', icon: GitCompare, disabled: true },
     { to: '/indicators', label: 'Indicadores', icon: BarChart3 },
     { to: '/calculadora', label: 'Calculadora', icon: Calculator },

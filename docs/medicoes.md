@@ -18,54 +18,54 @@ como contagem. O detalhe item a item está em `docs/metricas.json`.
 ## Placar
 
 <!-- placar:inicio (gerado por npm run metricas -- --registrar; não edite à mão) -->
-| Métrica | Limite | 2026-11-22 | 2026-11-23 | 2026-12-03 |
-|---|---|---|---|---|
-| `cobertura.server.config` — Cobertura de linhas — server/config (%) | 90 | 90.2 | 90.2 | 90.2 |
-| `cobertura.server.controllers` — Cobertura de linhas — server/controllers (%) | 74 | 71.7 | 74.4 | 74.4 |
-| `cobertura.server.middleware` — Cobertura de linhas — server/middleware (%) | 93.5 | 93.9 | 93.9 | 93.9 |
-| `cobertura.server.models` — Cobertura de linhas — server/models (%) | 91 | 91.3 | 91.3 | 91.3 |
-| `cobertura.server.routes` — Cobertura de linhas — server/routes (%) | 81.5 | 81.6 | 81.6 | 81.6 |
-| `cobertura.server.schemas` — Cobertura de linhas — server/schemas (%) | 94 | 94.2 | 94.2 | 94.2 |
-| `cobertura.server.services` — Cobertura de linhas — server/services (%) | 84 | 76.5 | 84.4 | 84.4 |
-| `cobertura.server.services/engines` — Cobertura de linhas — server/services/engines (%) | 99 | 93.7 | 99 | 99 |
-| `cobertura.server.utils` — Cobertura de linhas — server/utils (%) | 97.5 | 96.4 | 97.5 | 97.5 |
-| `cobertura.client.components` — Cobertura de linhas — client/src/components (%) | 82.5 | 82.4 | 82.9 | 82.9 |
-| `cobertura.client.contexts` — Cobertura de linhas — client/src/contexts (%) | 97 | 97.4 | 97.4 | 97.4 |
-| `cobertura.client.hooks` — Cobertura de linhas — client/src/hooks (%) | 100 | 100 | 100 | 100 |
-| `cobertura.client.pages` — Cobertura de linhas — client/src/pages (%) | 89.5 | 89.3 | 89.6 | 89.6 |
-| `cobertura.client.services` — Cobertura de linhas — client/src/services (%) | 87 | 87.1 | 87.3 | 87.3 |
-| `cobertura.client.utils` — Cobertura de linhas — client/src/utils (%) | 89.5 | 89.1 | 89.5 | 89.5 |
-| `testes.server` — Casos de teste do server | 3690 | 3404 | 3689 | 3690 |
-| `testes.client` — Casos de teste do client | 2260 | 2110 | 2260 | 2260 |
-| `tempo.testes.server` — Suíte do server com cobertura (s) | 60 | 36 | 37 | 31.6 |
-| `tempo.testes.client` — Suíte do client com cobertura (s) | 60 | 44.8 | 39.3 | 40.4 |
-| `arquivosGrandes` — Arquivos acima de 600 linhas (teto = tamanho de hoje) | 31 | 37 | 31 | 31 |
-| `linhasLongas` — Linhas com mais de 160 caracteres | 1020 | 1079 | 1020 | 1020 |
-| `eslintDisable` — Regras do ESLint desligadas por comentário | 14 | 14 | 14 | 14 |
-| `eslintDisableSemMotivo` — Regra do ESLint desligada sem "-- motivo" na linha | 0 | 0 | 0 | 0 |
-| `asAny` — Ocorrências de "as any" (TS) | 145 | 145 | 145 | 145 |
-| `tsDiretivas` — Diretivas de supressão do TypeScript (ignore / expect-error / nocheck) | 0 | 0 | 0 | 0 |
-| `naoNulo` — Asserções de não-nulo "x!" (TS) | 48 | 49 | 48 | 48 |
-| `focoEmTeste` — Testes com .only / fit / fdescribe | 0 | 0 | 0 | 0 |
-| `testesComData` — Arquivos de teste que leem o relógio sem fixá-lo | 0 | 0 | 0 | 0 |
-| `testesEmQuarentena` — Testes pulados em quarentena (0 no fim da semana) | info | 0 | 0 | 0 |
-| `quarentenaIrregular` — Teste pulado sem data, vencido ou com prazo > 7 dias | 0 | 0 | 0 | 0 |
-| `cssSemUso` — Classes do CSS próprio sem uso | 9 | 9 | 9 | 9 |
-| `imgSemSrcset` — <img> sem srcSet | 23 | 23 | 23 | 23 |
-| `bundleGzipKB` — Bundle do client, JS+CSS com gzip (KB) | 747 | 705 | 710 | 710 |
-| `lint.erros` — Erros do ESLint | 0 | 0 | 0 | 0 |
-| `lint.avisos` — Avisos do ESLint (fora a11y e complexidade) | 11 | 13 | 11 | 11 |
-| `lint.a11y` — Avisos de acessibilidade (jsx-a11y) | 0 | 0 | 0 | 0 |
-| `complexidade` — Funções com complexidade > 15, por arquivo | 77 | 105 | 77 | 77 |
-| `complexidadeMax` — Maior complexidade ciclomática de uma função | 29 | 45 | 29 | 29 |
-| `duplicacaoPct` — Linhas duplicadas (%) — jscpd | 0.5 | 0.5 | 0.5 | — |
-| `codigoMorto` — Arquivos/exports sem uso de produção | 0 | 0 | 0 | 0 |
-| `vulnAltas` — Vulnerabilidades altas/críticas (npm audit) | 0 | 0 | 0 | — |
-| `depsMajorAtras` — Dependências mais de uma versão maior atrás | 0 | 0 | 0 | — |
-| `depsSemUso` — Dependências declaradas sem uso | 0 | 0 | 0 | 0 |
-| `segredos` — Segredos aparentes em arquivos versionados | 0 | 0 | 0 | 0 |
-| `foraStrict` — Arquivos TS fora do modo strict | 0 | 0 | 0 | 0 |
-| `marcadoresSemDono` — TODO/FIXME sem (dono, AAAA-MM-DD) | 0 | 0 | 0 | 0 |
+| Métrica | Limite | 2026-11-22 | 2026-11-23 | 2026-12-03 | 2026-12-04 |
+|---|---|---|---|---|---|
+| `cobertura.server.config` — Cobertura de linhas — server/config (%) | 91 | 90.2 | 90.2 | 90.2 | 91.2 |
+| `cobertura.server.controllers` — Cobertura de linhas — server/controllers (%) | 75.5 | 71.7 | 74.4 | 74.4 | 75.9 |
+| `cobertura.server.middleware` — Cobertura de linhas — server/middleware (%) | 94 | 93.9 | 93.9 | 93.9 | 94.3 |
+| `cobertura.server.models` — Cobertura de linhas — server/models (%) | 91.5 | 91.3 | 91.3 | 91.3 | 91.6 |
+| `cobertura.server.routes` — Cobertura de linhas — server/routes (%) | 82 | 81.6 | 81.6 | 81.6 | 82.2 |
+| `cobertura.server.schemas` — Cobertura de linhas — server/schemas (%) | 94.5 | 94.2 | 94.2 | 94.2 | 94.5 |
+| `cobertura.server.services` — Cobertura de linhas — server/services (%) | 84.5 | 76.5 | 84.4 | 84.4 | 84.7 |
+| `cobertura.server.services/engines` — Cobertura de linhas — server/services/engines (%) | 99 | 93.7 | 99 | 99 | 99 |
+| `cobertura.server.utils` — Cobertura de linhas — server/utils (%) | 97.5 | 96.4 | 97.5 | 97.5 | 97.6 |
+| `cobertura.client.components` — Cobertura de linhas — client/src/components (%) | 82.5 | 82.4 | 82.9 | 82.9 | — |
+| `cobertura.client.contexts` — Cobertura de linhas — client/src/contexts (%) | 97 | 97.4 | 97.4 | 97.4 | — |
+| `cobertura.client.hooks` — Cobertura de linhas — client/src/hooks (%) | 100 | 100 | 100 | 100 | — |
+| `cobertura.client.pages` — Cobertura de linhas — client/src/pages (%) | 89.5 | 89.3 | 89.6 | 89.6 | — |
+| `cobertura.client.services` — Cobertura de linhas — client/src/services (%) | 87 | 87.1 | 87.3 | 87.3 | — |
+| `cobertura.client.utils` — Cobertura de linhas — client/src/utils (%) | 89.5 | 89.1 | 89.5 | 89.5 | — |
+| `testes.server` — Casos de teste do server | 3743 | 3404 | 3689 | 3690 | 3743 |
+| `testes.client` — Casos de teste do client | 2303 | 2110 | 2260 | 2260 | 2303 |
+| `tempo.testes.server` — Suíte do server com cobertura (s) | 60 | 36 | 37 | 31.6 | 40.3 |
+| `tempo.testes.client` — Suíte do client com cobertura (s) | 60 | 44.8 | 39.3 | 40.4 | 40.7 |
+| `arquivosGrandes` — Arquivos acima de 600 linhas (teto = tamanho de hoje) | 31 | 37 | 31 | 31 | 31 |
+| `linhasLongas` — Linhas com mais de 160 caracteres | 1020 | 1079 | 1020 | 1020 | 1020 |
+| `eslintDisable` — Regras do ESLint desligadas por comentário | 14 | 14 | 14 | 14 | 14 |
+| `eslintDisableSemMotivo` — Regra do ESLint desligada sem "-- motivo" na linha | 0 | 0 | 0 | 0 | 0 |
+| `asAny` — Ocorrências de "as any" (TS) | 145 | 145 | 145 | 145 | 145 |
+| `tsDiretivas` — Diretivas de supressão do TypeScript (ignore / expect-error / nocheck) | 0 | 0 | 0 | 0 | 0 |
+| `naoNulo` — Asserções de não-nulo "x!" (TS) | 48 | 49 | 48 | 48 | 48 |
+| `focoEmTeste` — Testes com .only / fit / fdescribe | 0 | 0 | 0 | 0 | 0 |
+| `testesComData` — Arquivos de teste que leem o relógio sem fixá-lo | 0 | 0 | 0 | 0 | 0 |
+| `testesEmQuarentena` — Testes pulados em quarentena (0 no fim da semana) | info | 0 | 0 | 0 | 0 |
+| `quarentenaIrregular` — Teste pulado sem data, vencido ou com prazo > 7 dias | 0 | 0 | 0 | 0 | 0 |
+| `cssSemUso` — Classes do CSS próprio sem uso | 9 | 9 | 9 | 9 | 9 |
+| `imgSemSrcset` — <img> sem srcSet | 23 | 23 | 23 | 23 | 23 |
+| `bundleGzipKB` — Bundle do client, JS+CSS com gzip (KB) | 747 | 705 | 710 | 710 | 710 |
+| `lint.erros` — Erros do ESLint | 0 | 0 | 0 | 0 | 0 |
+| `lint.avisos` — Avisos do ESLint (fora a11y e complexidade) | 11 | 13 | 11 | 11 | 11 |
+| `lint.a11y` — Avisos de acessibilidade (jsx-a11y) | 0 | 0 | 0 | 0 | 0 |
+| `complexidade` — Funções com complexidade > 15, por arquivo | 77 | 105 | 77 | 77 | 77 |
+| `complexidadeMax` — Maior complexidade ciclomática de uma função | 29 | 45 | 29 | 29 | 29 |
+| `duplicacaoPct` — Linhas duplicadas (%) — jscpd | 0.5 | 0.5 | 0.5 | — | — |
+| `codigoMorto` — Arquivos/exports sem uso de produção | 0 | 0 | 0 | 0 | 0 |
+| `vulnAltas` — Vulnerabilidades altas/críticas (npm audit) | 0 | 0 | 0 | — | — |
+| `depsMajorAtras` — Dependências mais de uma versão maior atrás | 0 | 0 | 0 | — | — |
+| `depsSemUso` — Dependências declaradas sem uso | 0 | 0 | 0 | 0 | 0 |
+| `segredos` — Segredos aparentes em arquivos versionados | 0 | 0 | 0 | 0 | 0 |
+| `foraStrict` — Arquivos TS fora do modo strict | 0 | 0 | 0 | 0 | 0 |
+| `marcadoresSemDono` — TODO/FIXME sem (dono, AAAA-MM-DD) | 0 | 0 | 0 | 0 | 0 |
 <!-- placar:fim -->
 
 ## Afrouxamentos

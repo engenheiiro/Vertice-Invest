@@ -25,6 +25,7 @@ vi.mock('../components/dashboard/MarketStatusBar', () => ({ MarketStatusBar: () 
 vi.mock('../components/dashboard/EquitySummary', () => ({ EquitySummary: () => null }));
 vi.mock('../components/dashboard/AssetTable', () => ({ AssetTable: () => null }));
 vi.mock('../components/dashboard/AiRadar', () => ({ AiRadar: () => null }));
+vi.mock('../components/dashboard/PatrimonyCard', () => ({ PatrimonyCard: () => null }));
 
 // ─── Stubs reutilizáveis ─────────────────────────────────────────────────────
 

@@ -44,7 +44,7 @@ const JOBS_ESPERADOS = [
     'monthly-anchor-publish', 'daily-snapshot',
     'subscriptions-check', 'dividends-sync', 'holidays-sync', 'us-fundamentals',
     'fx-history', 'assets-reactivation', 'storage-cleanup', 'treasury-prices',
-    'lgpd-retention', 'data-health',
+    'lgpd-retention', 'data-health', 'economic-index-monthly',
 ];
 
 const flagOriginal = process.env.DISABLE_SCHEDULER;

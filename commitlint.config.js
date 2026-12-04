@@ -5,7 +5,7 @@
 // por assunto. Área nova entra aqui, num commit "Qualidade: ...".
 export const AREAS = [
   'Carteira', 'Pesquisa', 'Sinais', 'Macro', 'Sync', 'Suporte', 'Auth',
-  'Pagamento', 'Admin', 'Infra', 'Qualidade', 'Docs', 'Deps', 'Tela', 'Academy',
+  'Pagamento', 'Admin', 'Infra', 'Qualidade', 'Docs', 'Deps', 'Tela', 'Academy', 'Patrimonio',
 ];
 
 export default {

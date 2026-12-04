@@ -30,6 +30,7 @@ import adminRoutes from './routes/adminRoutes.js';
 import walletRoutes from './routes/walletRoutes.js';
 import walletsRoutes from './routes/walletsRoutes.js';
 import goalsRoutes from './routes/goalsRoutes.js';
+import realAssetRoutes from './routes/realAssetRoutes.js';
 import marketRoutes from './routes/marketRoutes.js';
 import webhookRoutes from './routes/webhookRoutes.js'; // Nova Rota
 import academyRoutes from './routes/academyRoutes.js';
@@ -333,6 +334,7 @@ app.use('/api/admin', adminRoutes);
 app.use('/api/wallet', walletRoutes);
 app.use('/api/wallets', walletsRoutes);
 app.use('/api/goals', goalsRoutes);
+app.use('/api/real-assets', realAssetRoutes);
 app.use('/api/market', marketRoutes);
 app.use('/api/webhooks', webhookRoutes); // Registro dos Webhooks
 app.use('/api/academy', academyRoutes);

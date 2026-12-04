@@ -1,4 +1,3 @@
-
 import cron from 'node-cron';
 import * as Sentry from "@sentry/node"; // Import Sentry
 import logger from '../config/logger.js';
@@ -52,6 +51,7 @@ import { oncePerMinute } from '../utils/cronTick.js';
 import { mapWithConcurrency } from '../utils/concurrency.js';
 import { loadCompletedCheckpoints, saveCheckpoint } from '../utils/jobCheckpoint.js';
 import { runDataHealthCheck } from './dataHealthService.js';
+import { syncMonthlyIndexes } from './economicIndexMonthlyService.js';
 
 // (TZ) Todos os crons rodam em horário de Brasília. Sem o timezone explícito,
 // node-cron usa o fuso do servidor (UTC no Render), fazendo '30 18' disparar
@@ -834,7 +834,7 @@ export const initScheduler = () => {
             return { success: false, error: error.message };
         }
     });
-
+    schedule('20 8 * * *', 'economic-index-monthly', () => syncMonthlyIndexes()); // IPCA/IGP-M mensais (Patrimônio real)
     // 8. Sync Feriados (Anual)
     schedule('0 6 1 1 *', 'holidays-sync', async () => {
         // sync() engolia a falha e o job anual gravava SUCCESS com o fallback local.

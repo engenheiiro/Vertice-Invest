@@ -48,6 +48,7 @@ const CoursePlayer = lazy(() => import('./pages/CoursePlayer').then(module => ({
 const Indicators = lazy(() => import('./pages/Indicators').then(module => ({ default: module.Indicators })));
 const Calculator = lazy(() => import('./pages/Calculator').then(module => ({ default: module.Calculator })));
 const Goals = lazy(() => import('./pages/Goals').then(module => ({ default: module.Goals })));
+const Patrimony = lazy(() => import('./pages/Patrimony').then(module => ({ default: module.Patrimony })));
 const Comparator = lazy(() => import('./pages/Comparator').then(module => ({ default: module.Comparator })));
 const PublicWallet = lazy(() => import('./pages/PublicWallet').then(module => ({ default: module.PublicWallet })));
 const Chinelada = lazy(() => import('./pages/Chinelada').then(module => ({ default: module.Chinelada })));
@@ -184,6 +185,7 @@ export default function App() {
               <Route path="/dashboard" element={<Dashboard />} />
               <Route path="/wallet" element={<Wallet />} />
               <Route path="/goals" element={<Goals />} />
+              <Route path="/patrimonio" element={<Patrimony />} />
               <Route path="/research" element={<Research />} />
               {/* Estratégia âncora (BUY_AND_HOLD) — irmã do /research, não substituta.
                   O gate real é do backend (research_general, PRO+); a página só esconde. */}

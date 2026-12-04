@@ -3,7 +3,7 @@ import React from 'react';
 import {
   ShieldCheck, LayoutGrid, Wallet, Bot,
   GraduationCap, LogOut, User as UserIcon, Crown, Settings, BarChart3,
-  Radar, Calculator, Target, ChevronRight, ChevronDown, Sun, Moon, Anchor
+  Radar, Calculator, Target, ChevronRight, ChevronDown, Sun, Moon, Anchor, House
 } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { useTheme } from '../../contexts/ThemeContext';
@@ -92,6 +92,7 @@ export const Header: React.FC = () => {
                 items={[
                   { to: HOME_ROUTE, label: 'Carteira', icon: <Wallet size={14} /> },
                   { to: '/goals',   label: 'Metas',    icon: <Target size={14} /> },
+                  { to: '/patrimonio', label: 'Patrimônio', icon: <House size={14} /> },
                 ]}
               />
 

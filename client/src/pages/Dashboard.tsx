@@ -6,6 +6,7 @@ import { MarketStatusBar } from '../components/dashboard/MarketStatusBar';
 import { EquitySummary } from '../components/dashboard/EquitySummary';
 import { AssetTable } from '../components/dashboard/AssetTable';
 import { AiRadar } from '../components/dashboard/AiRadar';
+import { PatrimonyCard } from '../components/dashboard/PatrimonyCard';
 import { useWallet } from '../contexts/WalletContext';
 import { useDemo } from '../contexts/DemoContext';
 import { Lock, Target } from 'lucide-react';
@@ -73,6 +74,8 @@ export const Dashboard = () => {
                         access={signalAccess}
                     />
                 </div>
+
+                <PatrimonyCard />
 
                 {/* ID para o Tutorial: tour-dividends */}
                 <div id="tour-dividends" className={`bg-base border border-slate-800 rounded-2xl p-5 relative overflow-hidden group transition-colors hover:border-slate-700 duration-500 ${isDemoMode && 'relative z-[100] ring-2 ring-[#D4AF37] shadow-[0_0_30px_-5px_rgba(212,175,55,0.3)]'}`}>

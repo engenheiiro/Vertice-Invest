@@ -49,7 +49,7 @@ describe('BottomNav — barra inferior do celular', () => {
     await userEvent.click(mais);
     const folha = screen.getByRole('dialog', { name: 'Mais opções' });
     expect(within(folha).getAllByRole('link').map((l) => l.textContent)).toEqual(
-      ['Buy-and-Hold', 'Metas', 'Indicadores', 'Calculadora', 'Cursos', 'Planos', 'Meu Perfil'],
+      ['Buy-and-Hold', 'Metas', 'Patrimônio', 'Indicadores', 'Calculadora', 'Cursos', 'Planos', 'Meu Perfil'],
     );
     expect(within(folha).getByTitle('Em breve')).toHaveTextContent('Comparar');
     expect(within(folha).getByRole('link', { name: 'Metas' }).className).toContain('bg-slate-800');
