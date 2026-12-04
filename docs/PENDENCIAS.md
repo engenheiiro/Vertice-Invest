@@ -5,16 +5,12 @@ mesmo commit que o resolve.
 
 ## Abertas
 
-- **(dono, 2026-12-04) Patrimônio real — Fase 1 sem carga do histórico de índices.**
-  O job `economic-index-monthly` grava só os 12 últimos meses de IPCA/IGP-M. Bem com
-  compra anterior a isso, no método por índice, fica "defasado" até rodar
-  `npm run backfill:monthly-indexes -- --since=2000 --apply` NA VM (com `/etc/vertice.env`):
-  desde a virada de 03/12 o `.env` local aponta para o cluster ANTIGO do Atlas (último
-  JobRun lá: 03/12 15:30), então rodar daqui grava no banco errado. O dry-run de 04/12
-  trouxe IPCA até out/2026 e IGP-M até nov/2026. O `CLAUDE.md` ainda diz que o `.env`
-  local aponta para produção: corrigir junto da limpeza de 7 dias da virada.
-  Fases 2 (FIPE, aluguel, histórico) e 3 (dívidas) em
-  `planejamento/PLANO-PATRIMONIO-REAL-2026-12-04.md`.
+- **(dono, 2026-12-04) `.env` local aponta para o cluster ANTIGO do Atlas desde a virada.**
+  Último JobRun lá: 03/12 15:30. Script que escreve roda NA VM, com `/etc/vertice.env`
+  (`systemd-run -p User=vertice -p EnvironmentFile=/etc/vertice.env`), como a carga de
+  IPCA/IGP-M de 04/12. O `CLAUDE.md` ainda diz que o `.env` local é produção: corrigir
+  junto da limpeza de 7 dias da virada. Patrimônio real: Fases 2 (FIPE, aluguel,
+  histórico) e 3 (dívidas) em `planejamento/PLANO-PATRIMONIO-REAL-2026-12-04.md`.
 
 - **(dono, 2026-11-23) Maior complexidade agora é 29 (era 73 em 22/11).** Já quebrados: perfil
   FII do scoring e `auditDividendPaymentSources.js` (73), `dataSourceStatus.js`
