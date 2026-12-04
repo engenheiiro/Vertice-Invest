@@ -29,16 +29,16 @@ como contagem. O detalhe item a item está em `docs/metricas.json`.
 | `cobertura.server.services` — Cobertura de linhas — server/services (%) | 84.5 | 76.5 | 84.4 | 84.4 | 84.7 |
 | `cobertura.server.services/engines` — Cobertura de linhas — server/services/engines (%) | 99 | 93.7 | 99 | 99 | 99 |
 | `cobertura.server.utils` — Cobertura de linhas — server/utils (%) | 97.5 | 96.4 | 97.5 | 97.5 | 97.6 |
-| `cobertura.client.components` — Cobertura de linhas — client/src/components (%) | 82.5 | 82.4 | 82.9 | 82.9 | — |
-| `cobertura.client.contexts` — Cobertura de linhas — client/src/contexts (%) | 97 | 97.4 | 97.4 | 97.4 | — |
-| `cobertura.client.hooks` — Cobertura de linhas — client/src/hooks (%) | 100 | 100 | 100 | 100 | — |
-| `cobertura.client.pages` — Cobertura de linhas — client/src/pages (%) | 89.5 | 89.3 | 89.6 | 89.6 | — |
-| `cobertura.client.services` — Cobertura de linhas — client/src/services (%) | 87 | 87.1 | 87.3 | 87.3 | — |
-| `cobertura.client.utils` — Cobertura de linhas — client/src/utils (%) | 89.5 | 89.1 | 89.5 | 89.5 | — |
+| `cobertura.client.components` — Cobertura de linhas — client/src/components (%) | 83 | 82.4 | 82.9 | 82.9 | 83.2 |
+| `cobertura.client.contexts` — Cobertura de linhas — client/src/contexts (%) | 97 | 97.4 | 97.4 | 97.4 | 97.4 |
+| `cobertura.client.hooks` — Cobertura de linhas — client/src/hooks (%) | 100 | 100 | 100 | 100 | 100 |
+| `cobertura.client.pages` — Cobertura de linhas — client/src/pages (%) | 89.5 | 89.3 | 89.6 | 89.6 | 89.7 |
+| `cobertura.client.services` — Cobertura de linhas — client/src/services (%) | 87.5 | 87.1 | 87.3 | 87.3 | 87.6 |
+| `cobertura.client.utils` — Cobertura de linhas — client/src/utils (%) | 90 | 89.1 | 89.5 | 89.5 | 90.2 |
 | `testes.server` — Casos de teste do server | 3743 | 3404 | 3689 | 3690 | 3743 |
-| `testes.client` — Casos de teste do client | 2303 | 2110 | 2260 | 2260 | 2303 |
-| `tempo.testes.server` — Suíte do server com cobertura (s) | 60 | 36 | 37 | 31.6 | 40.3 |
-| `tempo.testes.client` — Suíte do client com cobertura (s) | 60 | 44.8 | 39.3 | 40.4 | 40.7 |
+| `testes.client` — Casos de teste do client | 2304 | 2110 | 2260 | 2260 | 2304 |
+| `tempo.testes.server` — Suíte do server com cobertura (s) | 60 | 36 | 37 | 31.6 | 37.3 |
+| `tempo.testes.client` — Suíte do client com cobertura (s) | 60 | 44.8 | 39.3 | 40.4 | 43.5 |
 | `arquivosGrandes` — Arquivos acima de 600 linhas (teto = tamanho de hoje) | 31 | 37 | 31 | 31 | 31 |
 | `linhasLongas` — Linhas com mais de 160 caracteres | 1020 | 1079 | 1020 | 1020 | 1020 |
 | `eslintDisable` — Regras do ESLint desligadas por comentário | 14 | 14 | 14 | 14 | 14 |
@@ -52,7 +52,7 @@ como contagem. O detalhe item a item está em `docs/metricas.json`.
 | `quarentenaIrregular` — Teste pulado sem data, vencido ou com prazo > 7 dias | 0 | 0 | 0 | 0 | 0 |
 | `cssSemUso` — Classes do CSS próprio sem uso | 9 | 9 | 9 | 9 | 9 |
 | `imgSemSrcset` — <img> sem srcSet | 23 | 23 | 23 | 23 | 23 |
-| `bundleGzipKB` — Bundle do client, JS+CSS com gzip (KB) | 747 | 705 | 710 | 710 | 710 |
+| `bundleGzipKB` — Bundle do client, JS+CSS com gzip (KB) | 747 | 705 | 710 | 710 | 718 |
 | `lint.erros` — Erros do ESLint | 0 | 0 | 0 | 0 | 0 |
 | `lint.avisos` — Avisos do ESLint (fora a11y e complexidade) | 11 | 13 | 11 | 11 | 11 |
 | `lint.a11y` — Avisos de acessibilidade (jsx-a11y) | 0 | 0 | 0 | 0 | 0 |
